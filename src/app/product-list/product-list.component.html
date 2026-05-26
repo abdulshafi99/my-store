@@ -1,0 +1,17 @@
+<h2>Products</h2>
+<div class="flex gap-3 flex-wrap">
+  <div class="m-2 p-2 border shadow w-[300px]" *ngFor="let product of products">
+    <a class="" [title]="product.name + ' details'" [routerLink]="['/products', product.id]">
+      <h3>{{ product.name }}</h3>
+    </a>
+    <p *ngIf="product.description">
+      Description: {{ product.description }}
+    </p>
+    <div class="flex gap-2 mt-2">
+      <button type="button" [attr.data-name]="product.name" (click)="share($event)">
+        Share
+      </button>
+      <app-product-alerts [product]="product" (notify)="onNotifiy($event)" />
+    </div>
+  </div>
+</div>
